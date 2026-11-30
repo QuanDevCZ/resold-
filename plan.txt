@@ -264,3 +264,14 @@ Email reader tuning v2 (2026-11-27), from the first real sync of 30 emails:
 - Tests: 16 pass (6 new from real subjects). sw.js tt-v29. User must re-paste the function.
 - Browser tab icon (favicon) is now the round Ō mark (icons/mark.png) instead of the OŌS app icon;
   the home-screen icon is unchanged. sw.js tt-v30.
+
+Tickets + recap tweaks (2026-11-30):
+- Group header count: nothing sold -> "X tickets left"; partly sold -> "N tickets · X left";
+  all sold -> "N tickets" (unchanged).
+- Revenue of a sold ticket is click-to-edit like Profit (Enter saves, Esc cancels, typed in € or Kč
+  as shown); sets the sale price directly, a multi-ticket sale is split so only that ticket changes.
+- Recap card: the round Ō mark (icons/mark.png) replaces the event-initial circle above the title;
+  the small logo top-left is removed. sw.js tt-v31.
+- Group header on desktop (>600px): fixed columns Profit 96 / ROI 56 / Invested 96 / count 136 px,
+  empty placeholder slots when a group has no sales, so every row lines up. Phone unchanged
+  (placeholders hidden). sw.js tt-v32.
