@@ -798,7 +798,7 @@ button.cd.pos:hover{background:rgba(76,195,138,.13)}button.cd.neg:hover{backgrou
 </header>
 <div class="scrim" id="scrim"></div>
 <nav class="nav" id="nav" aria-label="Menu" tabindex="-1" style="outline:none" inert>
-<div class="nv-h"><img src="icons/mark.png" alt=""><b class="nv-wm" aria-label="OOS"><span aria-hidden="true">O</span><span class="mac" aria-hidden="true">O</span><span aria-hidden="true">S</span></b><button class="nv-x" id="nvx" type="button" aria-label="Close sidebar" title="Close sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg></button></div>
+<div class="nv-h"><img src="icons/mark.png" alt="OOS"><button class="nv-x" id="nvx" type="button" aria-label="Close sidebar" title="Close sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg></button></div>
 <label class="nv-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="gs" type="search" placeholder="Search" aria-label="Search tickets" autocomplete="off"><span class="kc">Ctrl</span><span class="kc">K</span></label>
 <div class="nv-b">
 <p class="nv-l">Navigation</p>
@@ -1450,7 +1450,7 @@ $("kpis").innerHTML=[
 ["Tickets",String(sold+left),`<b style="color:var(--pos)">${sold} sold</b> · ${left} unsold`,"#8b7bff",""]]
 .map(([a,b,c,col,cls])=>`<div class="card acc" style="--c:${col}"><div class="lbl">${a}</div><div class="num ${cls}">${b}</div>${c?`<div class="trend">${c}</div>`:""}</div>`).join("");
 {const tc=$("kpis").children[3];if(tc){tc.classList.add("obj");tc.insertAdjacentHTML("beforeend",'<div class="k-obj" aria-hidden="true"><div class="k-stub b"></div><div class="k-stub f"><i class="k-bc"></i><img src="icons/mark.png" alt=""></div></div>')}
-const nd=new Date();$("ptitle").innerHTML='<span class="pt-wm" aria-label="OOS"><span aria-hidden="true">O</span><span class="mac" aria-hidden="true">O</span><span aria-hidden="true">S</span></span><i class="pt-sep" aria-hidden="true"></i>'+nd.toLocaleDateString("en-US",{month:"long"})+" <span>"+nd.getFullYear()+"</span>";
+const nd=new Date();$("ptitle").innerHTML='<span class="pt-wm" aria-label="OOS"><span class="mac" aria-hidden="true">O</span></span><i class="pt-sep" aria-hidden="true"></i>'+nd.toLocaleDateString("en-US",{month:"long"})+" <span>"+nd.getFullYear()+"</span>";
 $("nn-t").textContent=S.lots.length;$("nn-p").textContent=S.pulls.length;const tc2=k=>S.lots.filter(l=>(l.transfer||"no")===k).length;$("nn-y").textContent=tc2("yes");$("nn-q").textContent=tc2("pending");$("nn-n").textContent=tc2("no")}
 /* tickets page cards */
 const invest=S.lots.reduce((a,l)=>a+l.qty*l.cost,0),tcard=(a,b,c,cls)=>'<div class="card"><div class="lbl">'+a+'</div><div class="num '+cls+'">'+b+'</div>'+(c?'<div class="trend">'+c+'</div>':"")+'</div>';

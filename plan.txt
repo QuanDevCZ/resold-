@@ -302,3 +302,8 @@ Calendar page (2026-12-02) — a profit calendar like a trading P&L calendar, bu
 - Phone: week column hidden, cells show day + short profit (e.g. 1.2k), summary wraps.
   Built 2026-12-02: renderCal()/calData() in index.html, nav item + #pc section, sw.js tt-v36.
   Verified in Chrome (desktop + 390px frame): year total matches the dashboard profit.
+
+Logo: Ō only (2026-12-02):
+- Every OŌS logo replaced by the single Ō: dashboard title is "Ō | December 2026", sidebar header
+  shows only the round Ō mark (text wordmark removed), home-screen icons (icon-192/512,
+  apple-touch-icon) regenerated from icons/mark-source.jpg. App name stays "OOS". sw.js tt-v37.
