@@ -316,8 +316,9 @@ input,select,textarea{border-radius:8px;font-size:14px}
 .cnt{margin-left:auto;color:var(--mute)}
 details.lot{margin-bottom:12px;overflow:hidden}
 details.lot>summary{padding:16px 20px;gap:14px;justify-content:flex-start}
-.chev{flex:none;color:var(--mute);transition:transform .2s ease-out}
+.chev{flex:none;color:var(--mute);transition:transform .3s cubic-bezier(.32,.72,0,1)}
 details.lot[open] .chev{transform:rotate(180deg)}
+details.lot.shut .chev{transform:none}
 .lt{flex:1;min-width:0}
 .lt-n{display:flex;align-items:center;gap:8px;min-width:0}
 .lt-n b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -540,6 +541,7 @@ body[data-view="tickets"]{background:#0a0a0b}
 #p1 .chips button[aria-pressed="true"]{background:#232325;border-color:rgba(255,255,255,.1);color:var(--ink)}
 /* the ticket count is a count, not a badge */
 #p1 .tk{background:none;color:#a1a1a6;padding:0;border-radius:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;font-weight:400;min-width:64px;text-align:right}
+#p1 .tk-l{font-style:normal;color:#ff9f40}
 /* group chips and urgency: dot + quiet text instead of filled pills */
 #p1 .lt-n .pill{background:none;padding:0 0 0 12px;position:relative;font-size:12px;font-weight:500;color:#a1a1a6;border-radius:0}
 #p1 .lt-n .pill:before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:currentColor}
@@ -720,6 +722,70 @@ html.side-closed .hb:hover{background:#19191b}
 .pt-wm .mac:before{content:"";position:absolute;left:50%;top:-.2em;width:.58em;height:.11em;border-radius:.03em;background:currentColor;transform:translateX(-50%)}
 .pt-sep{width:1px;height:.8em;margin:0 .4em;background:rgba(237,237,237,.18);font-style:normal}
 .ptitle .pt-wm,.ptitle .pt-wm span{color:var(--ink)}
+/* ==== Calendar page (2026-12-02) ==== */
+#pc{--up:#4cc38a;--down:#e5484d}
+#pc .pos{color:var(--up)}#pc .neg{color:var(--down)}#pc em{font-style:normal}
+.cal-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.cal-top .btn{margin:0}
+.cal-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#19191b;border:1px solid var(--line);border-radius:10px}
+.cal-sw b{min-width:132px;padding:0 8px;text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.cal-sw button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:7px;background:none;color:#85858b;font:inherit;font-size:19px;line-height:1;cursor:pointer;transition:background-color .15s,color .15s}
+.cal-sw button:hover{background:#232325;color:var(--ink)}
+.cal-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px;background:#19191b;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cal-st>div{display:flex;flex-direction:column;gap:4px;padding:14px 18px;box-shadow:-1px 0 0 var(--line)}
+.cal-st b{font-size:19px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal-st small{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#85858b}
+.cal-yr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cm{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:16px 16px 14px;border:1px solid var(--line);border-radius:14px;background:#19191b;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.cm:hover{background:#1e1e20;border-color:rgba(237,237,237,.16)}
+.cm:active{transform:scale(.98)}
+.cm.pos{background:linear-gradient(180deg,rgba(76,195,138,.09),rgba(76,195,138,.015) 70%),#19191b;border-color:rgba(76,195,138,.22)}
+.cm.neg{background:linear-gradient(180deg,rgba(229,72,77,.09),rgba(229,72,77,.015) 70%),#19191b;border-color:rgba(229,72,77,.24)}
+.cm.fut{opacity:.45}
+.cm-n{font-size:14px;font-weight:500;color:#a1a1a6}
+.cm b{font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cm.pos b{color:var(--up)}.cm.neg b{color:var(--down)}.cm.empty b{color:#5c5c62}
+.cm-s{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#85858b}
+.cm-h{display:flex;gap:2px;width:100%;margin-top:10px}
+.cm-h i{flex:1;height:4px;border-radius:2px;background:rgba(237,237,237,.06)}
+.cm-h i.p{background:var(--up)}.cm-h i.n{background:var(--down)}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.15fr);gap:6px}
+.cal-h{padding:2px 0 4px;text-align:center;font-size:12px;color:#85858b}
+.cd{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;min-height:96px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:#19191b;color:var(--ink);font:inherit;text-align:center}
+.cd.out{background:none;border-color:transparent}
+button.cd{cursor:pointer;transition:background-color .15s,border-color .15s,transform .16s cubic-bezier(.23,1,.32,1)}
+button.cd:active{transform:scale(.97)}
+.cd.pos{background:rgba(76,195,138,.08);border-color:rgba(76,195,138,.26)}
+.cd.neg{background:rgba(229,72,77,.08);border-color:rgba(229,72,77,.28)}
+button.cd.pos:hover{background:rgba(76,195,138,.13)}button.cd.neg:hover{background:rgba(229,72,77,.13)}
+.cd.sel{border-color:var(--ink)}
+.cd-n{font-size:13px;font-weight:500;color:#a1a1a6;line-height:20px}
+.cd.tdy .cd-n{min-width:24px;padding:0 6px;border-radius:999px;background:var(--ink);color:#141415}
+.cd b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd.pos b{color:var(--up)}.cd.neg b{color:var(--down)}
+.cd b.sh{display:none}
+.cd-s{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;line-height:1.45;color:#85858b}
+.cd.cw{background:#1d1d1f;border-color:rgba(237,237,237,.1)}
+.cw-r{font-size:13px;font-weight:600;line-height:20px}
+.cal-day{margin-top:12px;padding:16px 18px;background:#19191b;border:1px solid var(--line);border-radius:14px}
+#calb.anim-d .cal-day{animation:calIn .28s cubic-bezier(.32,.72,0,1)}
+.cal-dh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.cal-dh span{font-weight:600;font-variant-numeric:tabular-nums}
+.cal-day ul{list-style:none;margin:0;padding:0}
+.cal-day li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.cdt{flex:none;width:64px;font-size:12px;color:#85858b}.cdt.p{color:#ff9f40}
+.cdn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cdn em{color:#85858b}
+.cdq{flex:none;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#85858b}
+.cal-day li b{flex:none;min-width:90px;text-align:right;font-variant-numeric:tabular-nums}
+@keyframes calIn{from{opacity:0;transform:translateY(-4px)}}
+#calb.anim>*{animation:calIn .3s cubic-bezier(.32,.72,0,1) backwards}
+@media (max-width:1100px){.cal-yr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.cal-g{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cw-h,.cd.cw{display:none}
+.cd{min-height:58px;padding:6px 2px;gap:2px;border-radius:8px}.cd-s,.cd b.lg{display:none}.cd b.sh{display:block;font-size:11px}
+.cal-yr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cm{padding:14px 12px 12px}.cm b{font-size:18px}
+.cal-st{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-st>div{padding:12px 14px;box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line)}.cal-st b{font-size:16px}.cal-st>div:last-child:nth-child(odd){grid-column:1/-1}
+.cdq{display:none}.cal-day li b{min-width:0}}
+@media (prefers-reduced-motion:reduce){#calb>*,.cal-day{animation:none}.cm,button.cd{transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -739,6 +805,7 @@ html.side-closed .hb:hover{background:#19191b}
 <button class="nv-i" data-nav="dash" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
 <button class="nv-i" data-nav="tickets" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1V10a2 2 0 0 0 0 4v2.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V14a2 2 0 0 0 0-4z"/><path d="M14.5 7v10" stroke-dasharray="2 2.2"/></svg>Tickets<span class="nv-n" id="nn-t"></span></button>
 <button class="nv-i" data-nav="pulling" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/></svg>Pulling<span class="nv-n" id="nn-p"></span></button>
+<button class="nv-i" data-nav="calendar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Calendar</button>
 <p class="nv-l">System</p>
 <button class="nv-i" data-nav="data" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3.5V8h4.5M9 12.5h6M9 16h6"/></svg>Data &amp; export</button>
 <button class="nv-i" data-nav="sync" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.3 4.6 4.6 0 0 0 7 18.5z"/></svg>Sync</button>
@@ -811,6 +878,11 @@ html.side-closed .hb:hover{background:#19191b}
 <div class="card ptw tw" id="pulls"></div>
 <div class="bulk" id="pbulk" hidden><b id="pbn"></b><button class="btn sm" data-a="pbt" type="button">Mark transferred</button><button class="btn ghost sm" data-a="pbu" type="button">Mark not transferred</button><span class="bk-sep" aria-hidden="true"></span><button class="btn sm" data-a="pbp" type="button">Mark paid out</button><button class="btn ghost sm" data-a="pbq" type="button">Mark not paid out</button><button class="btn ghost sm" data-a="pbc" type="button">Clear</button></div>
 </section>
+<section class="view" id="pc" data-view="calendar" hidden>
+<div class="ph"><div><h1 class="vh">Calendar</h1><p class="sub">Your profit day by day, month by month</p></div></div>
+<div id="calb"></div>
+</section>
+
 <section class="view" data-view="data" hidden>
 <h1 class="vh">Data &amp; export</h1>
 <p class="sub">Download your data or bring it in from a file</p>
@@ -921,6 +993,53 @@ const g={},m=k=>g[k]=g[k]||{k,qty:0,rev:0,cost:0,fee:0,pull:0};
 S.lots.forEach(l=>l.sales.forEach(s=>{const t=m(s.date.slice(0,7));t.qty+=s.qty;t.rev+=s.qty*s.price;t.cost+=s.qty*l.cost}));
 S.pulls.forEach(p=>{if(p.date)m(p.date.slice(0,7)).pull+=p.profit});
 return Object.values(g).sort((a,b)=>b.k.localeCompare(a.k)).map(t=>(t.res=t.rev-t.cost-t.fee,t.tot=t.res+t.pull,t))}
+
+/* ---- Calendar page: profit per day / month (ticket sales on their sale date + pulling sales) ---- */
+let calY=null,calM=null,calD=null;
+function calData(){const g=new Map(),day=k=>{if(!g.has(k))g.set(k,{p:0,t:0,n:0,up:0,dn:0,it:[]});return g.get(k)};
+S.lots.forEach(l=>l.sales.forEach(s=>{if(!s.date)return;const d=day(s.date),p=s.qty*(s.price-l.cost);d.p+=p;d.t+=s.qty;p<0?d.dn++:d.up++;d.it.push({k:"t",name:l.event,q:s.qty,p})}));
+S.pulls.forEach(p=>{if(!p.date)return;const d=day(p.date),v=+p.profit||0;d.p+=v;d.n++;v<0?d.dn++:d.up++;d.it.push({k:"p",name:p.event||"Pulling",who:p.client,q:+p.qty||0,p:v})});
+return g}
+const calKey=(y,m,d)=>y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+const sgn=n=>(n>0?"+":"")+kmoney(n);
+/* short money for small phone cells: 1.2k / 12k */
+const kshort=n=>{const v=CUR==="CZK"?n*CZK:n,a=Math.abs(v),s=(v<0?"−":v>0?"+":"")+(a>=1e4?Math.round(a/1e3)+"k":a>=1e3?(a/1e3).toFixed(1).replace(/\.0$/,"")+"k":Math.round(a));return CUR==="CZK"?s:s.replace(/^([+−]?)/,"$1€")};
+const plur=(n,w)=>n+" "+w+(n===1?"":"s");
+const tone=p=>p>0?"pos":p<0?"neg":"";
+function renderCal(){const box=$("calb");if(!box||view!=="calendar")return;
+const g=calData(),now=new Date(),td=today();if(calY===null)calY=now.getFullYear();
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const sum=keys=>{const r={p:0,t:0,n:0,up:0,dn:0,days:0,pd:0,ld:0,best:null,worst:null};keys.forEach(k=>{const d=g.get(k);if(!d)return;r.p+=d.p;r.t+=d.t;r.n+=d.n;r.up+=d.up;r.dn+=d.dn;r.days++;if(d.p>0)r.pd++;if(d.p<0)r.ld++;if(!r.best||d.p>g.get(r.best).p)r.best=k;if(!r.worst||d.p<g.get(r.worst).p)r.worst=k});return r};
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+const monthKeys=(y,m)=>Array.from({length:dim(y,m)},(_,i)=>calKey(y,m,i+1));
+const st=(l,v,s,c)=>`<div><span class="lbl">${l}</span><b class="${c||""}">${v}</b>${s?`<small>${s}</small>`:""}</div>`;
+const sold=r=>plur(r.t,"ticket")+(r.n?" · "+plur(r.n,"pull"):"");
+const sw=(p,label,n)=>`<div class="cal-sw"><button type="button" data-cal="${p}" aria-label="Previous">‹</button><b>${label}</b><button type="button" data-cal="${n}" aria-label="Next">›</button></div>`;
+let h="";
+if(calM===null){/* year: 12 month cards */
+const per=MN.map((_,m)=>Object.assign(sum(monthKeys(calY,m)),{m})),yr=sum([].concat(...MN.map((_,m)=>monthKeys(calY,m))));
+const act=per.filter(x=>x.days),bm=act.length?act.reduce((a,b)=>b.p>a.p?b:a):null;
+h+=`<div class="cal-top">${sw("py",calY,"ny")}</div>`;
+h+=`<div class="cal-st">${st("Profit in "+calY,sgn(yr.p),plur(yr.days,"sale day"),tone(yr.p))}${st("Tickets sold",String(yr.t),yr.t?"resale":"none yet")}${st("Pulling sales",String(yr.n),yr.n?"for clients":"none yet")}${st("Best month",bm?MN[bm.m]:"—",bm?sgn(bm.p):"",bm?tone(bm.p):"")}</div>`;
+h+=`<div class="cal-yr">`+per.map(x=>{const fut=calY>now.getFullYear()||(calY===now.getFullYear()&&x.m>now.getMonth());
+const heat=monthKeys(calY,x.m).map(k=>{const d=g.get(k);return `<i class="${d?d.p<0?"n":"p":""}"></i>`}).join("");
+return `<button type="button" class="cm ${x.days?tone(x.p):"empty"}${fut?" fut":""}" data-cm="${x.m}"><span class="cm-n">${MN[x.m]}</span><b>${x.days?sgn(x.p):"—"}</b><span class="cm-s">${x.days?sold(x)+" · "+plur(x.days,"day"):fut?"Coming up":"No sales"}</span><span class="cm-h" aria-hidden="true">${heat}</span></button>`}).join("")+`</div>`}
+else{/* month: day grid Mon–Sun + week column */
+const keys=monthKeys(calY,calM),r=sum(keys),first=(new Date(calY,calM,1).getDay()+6)%7,n=keys.length;
+h+=`<div class="cal-top"><button class="btn ghost sm" type="button" data-cal="back">‹ All months</button>${sw("pm",MN[calM]+" "+calY,"nm")}</div>`;
+h+=`<div class="cal-st">${st("Profit",sgn(r.p),"",tone(r.p))}${st("Sale days",String(r.days),r.days?`<em class="${r.pd?"pos":""}">${r.pd} profit</em> · <em class="${r.ld?"neg":""}">${r.ld} loss</em>`:"")}${st("Sold",plur(r.t,"ticket"),r.n?plur(r.n,"pull"):"")}${st("Best day",r.best&&g.get(r.best).p>0?sgn(g.get(r.best).p):"—",r.best&&g.get(r.best).p>0?dmy(r.best).replace(/ \d{4}$/,""):"","pos")}${st("Worst day",r.worst&&g.get(r.worst).p<0?sgn(g.get(r.worst).p):"—",r.worst&&g.get(r.worst).p<0?dmy(r.worst).replace(/ \d{4}$/,""):"","neg")}</div>`;
+h+=`<div class="cal-g">`+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="cal-h">${d}</div>`).join("")+`<div class="cal-h cw-h">Week</div>`;
+for(let w=0;w*7<first+n;w++){const wk=[];
+for(let c=0;c<7;c++){const dn=w*7+c-first+1;if(dn<1||dn>n){h+=`<div class="cd out"></div>`;continue}
+const k=calKey(calY,calM,dn),d=g.get(k);wk.push(k);const cls=(k===td?" tdy":"")+(k===calD?" sel":"");
+h+=d?`<button type="button" class="cd ${tone(d.p)}${cls}" data-cd="${k}" aria-label="${dmy(k)}: ${sgn(d.p)}"><span class="cd-n">${dn}</span><b class="lg">${sgn(d.p)}</b><b class="sh">${kshort(d.p)}</b><span class="cd-s">${d.t?plur(d.t,"ticket"):""}${d.t&&d.n?"<br>":""}${d.n?plur(d.n,"pull"):""}</span></button>`
+:`<div class="cd${cls}"><span class="cd-n">${dn}</span></div>`}
+const ws=sum(wk),a=+wk[0].slice(8),b=+wk[wk.length-1].slice(8),m3=MN[calM].slice(0,3);
+h+=`<div class="cd cw"><span class="cw-r">${m3} ${a}${b!==a?" – "+b:""}</span>${ws.days?`<b class="${tone(ws.p)}">${sgn(ws.p)}</b><span class="cd-s">${plur(ws.days,"day")} · ${plur(ws.t+ws.n,"sale")}</span><span class="cd-s"><em class="${ws.up?"pos":""}">${ws.up} profit</em> · <em class="${ws.dn?"neg":""}">${ws.dn} loss</em></span>`:`<span class="cd-s">No sales</span>`}</div>`}
+h+=`</div>`;
+const dd=calD&&calD.slice(0,7)===calKey(calY,calM,1).slice(0,7)&&g.get(calD);
+if(dd)h+=`<div class="cal-day"><div class="cal-dh"><b>${new Date(calD+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</b><span class="${tone(dd.p)}">${sgn(dd.p)}</span></div><ul>`+dd.it.sort((x,y)=>y.p-x.p).map(i=>`<li><span class="cdt ${i.k}">${i.k==="t"?"Resale":"Pulling"}</span><span class="cdn">${esc(i.name)}${i.who?` <em>· ${esc(i.who)}</em>`:""}</span><span class="cdq">${i.q?plur(i.q,"ticket"):""}</span><b class="${tone(i.p)}">${sgn(i.p)}</b></li>`).join("")+`</ul></div>`}
+const key=calM===null?"y"+calY:"m"+calY+"-"+calM;box.classList.toggle("anim",box.dataset.k!==key);box.classList.toggle("anim-d",!!calD&&box.dataset.d!==calD);box.dataset.k=key;box.dataset.d=calD||"";box.innerHTML=h}
 
 const openIds=new Set();
 let editing=null,recap=null;
@@ -1134,7 +1253,7 @@ $("ftab").querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",
 $("fsort").querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.s===lsort)));
 const inv=l=>l.qty*l.cost,roiL=l=>{const c=soldQ(l)*l.cost;return c?lotProfit(l)/c:-Infinity};
 const SORTS={date:(a,b)=>(a.eventDate||"9").localeCompare(b.eventDate||"9"),name:(a,b)=>a.event.localeCompare(b.event),inv:(a,b)=>inv(b)-inv(a),profit:(a,b)=>lotProfit(b)-lotProfit(a),roi:(a,b)=>roiL(b)-roiL(a)};
-const ls=S.lots.filter(l=>(!f||(l.event+" "+(l.notes||"")+" "+(l.sector||"")).toLowerCase().includes(f))&&(ltab==="all"||(ltab==="stock"?soldQ(l)<l.qty:ltab==="sold"?soldQ(l)>=l.qty:l.transfer==="yes"))).sort(SORTS[lsort]||SORTS.date);
+const ls=S.lots.filter(l=>(!f||(l.event+" "+(l.notes||"")+" "+(l.sector||"")).toLowerCase().includes(f))&&(ltab==="all"||(ltab==="stock"?soldQ(l)<l.qty:ltab==="sold"?soldQ(l)>0:l.transfer==="yes"))).sort(SORTS[lsort]||SORTS.date);
 [...selT].forEach(k=>{const[id,i]=k.split(":"),l=S.lots.find(x=>x.id===id);if(!l||+i>=l.qty)selT.delete(k)});
 $("lcount").textContent=ls.length+" event"+(ls.length===1?"":"s");
 $("lots").innerHTML=ls.length?ls.map(l=>{
@@ -1151,7 +1270,7 @@ if(!s)return `<tr><td class="ck"><input type="checkbox" class="rck" data-l="${l.
 const p=s.price-l.cost,r=l.cost?p/l.cost*100:0;
 return `<tr><td class="ck"><input type="checkbox" class="rck" data-l="${l.id}" data-i="${i}" ${selT.has(l.id+":"+i)?"checked":""} aria-label="Select ticket ${i+1}"></td><td class="mono">${esc(st)}</td><td>${eur(l.cost)}</td><td>${dmy(s.date)}</td><td>${editP&&editP.k==="r"&&editP.l===l.id&&editP.i===i?`<input class="pe-in" type="number" min="0" step="0.01" value="${CUR==="CZK"?Math.round(s.price*CZK):s.price.toFixed(2)}" data-l="${l.id}" data-i="${i}" aria-label="Revenue for ticket ${i+1} in ${CUR==="CZK"?"Kč":"€"}">`:`<button class="pe" data-a="pe" data-k="r" data-l="${l.id}" data-i="${i}" type="button" title="Change revenue">${eur(s.price)}</button>`}</td><td class="${p>=0?"pos":"neg"}">${editP&&editP.k!=="r"&&editP.l===l.id&&editP.i===i?`<input class="pe-in" type="number" step="0.01" value="${CUR==="CZK"?Math.round(p*CZK):p.toFixed(2)}" data-l="${l.id}" data-i="${i}" aria-label="Profit for ticket ${i+1} in ${CUR==="CZK"?"Kč":"€"}">`:`<button class="pe ${p>=0?"pos":"neg"}" data-a="pe" data-l="${l.id}" data-i="${i}" type="button" title="Change profit">${eur(p)}</button>`}</td><td class="${r>=0?"pos":"neg"}">${l.cost?(r<0?"−":"")+Math.abs(r).toFixed(0)+"%":"—"}</td><td>${stSel(i,s)}</td><td>${trSel(i)}</td><td><button class="ib del" data-a="ds" data-l="${l.id}" data-s="${s.id}" type="button" title="Delete this sale (${s.qty} ticket${s.qty===1?"":"s"})" aria-label="Delete this sale">${IC.trash}</button></td></tr>`}).join("");
 return `<details class="lot" data-l="${l.id}" ${openIds.has(l.id)?"open":""}><summary><input type="checkbox" class="gck" data-l="${l.id}" ${l.qty&&Array.from({length:l.qty},(_,i)=>selT.has(l.id+":"+i)).every(Boolean)?"checked":""} aria-label="Select all tickets of ${esc(l.event)}">${IC.chev}<div class="lt"><div class="lt-n"><b>${esc(l.event)}</b>${badge}${chip}</div><span>${esc(meta)}</span>${l.notes?`<span class="lt-d" title="${esc(l.notes)}">${esc(l.notes)}</span>`:""}</div>
-<div class="lr">${(()=>{const c=sq*l.cost,pr=lotProfit(l);if(!sq)return '<div class="li li-e" aria-hidden="true"></div><div class="li li-e" aria-hidden="true"></div>';const r=c?pr/c*100:null;return `<div class="li"><b class="${pr>=0?"pos":"neg"}">${eur(pr)}</b><span>Profit</span></div>`+(r===null?'<div class="li li-e" aria-hidden="true"></div>':`<div class="li"><b class="${r>=0?"pos":"neg"}">${r<0?"−":""}${Math.abs(r).toFixed(0)}%</b><span>ROI</span></div>`)})()}<div class="li"><b>${eur(inv(l))}</b><span>Invested</span></div><span class="tk">${!sq?`${rem} ticket${rem===1?"":"s"} left`:rem?`${l.qty} ticket${l.qty===1?"":"s"} · ${rem} left`:`${l.qty} ticket${l.qty===1?"":"s"}`}</span></div></summary>
+<div class="lr">${(()=>{const c=sq*l.cost,pr=lotProfit(l);if(!sq)return '<div class="li li-e" aria-hidden="true"></div><div class="li li-e" aria-hidden="true"></div>';const r=c?pr/c*100:null;return `<div class="li"><b class="${pr>=0?"pos":"neg"}">${eur(pr)}</b><span>Profit</span></div>`+(r===null?'<div class="li li-e" aria-hidden="true"></div>':`<div class="li"><b class="${r>=0?"pos":"neg"}">${r<0?"−":""}${Math.abs(r).toFixed(0)}%</b><span>ROI</span></div>`)})()}<div class="li"><b>${eur(inv(l))}</b><span>Invested</span></div><span class="tk">${!sq?`${rem} ticket${rem===1?"":"s"} left`:rem?`${sq} sold · <em class="tk-l">${rem} left</em>`:`${l.qty===1?"":"all "}${l.qty} sold`}</span></div></summary>
 <div class="lb"><div class="tw"><table class="tt"><thead><tr><th class="ck"></th><th>Seat</th><th>Paid</th><th>Sold on</th><th>Revenue</th><th>Profit</th><th>ROI</th><th>Status</th><th>Transfer</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${l.notes?`<p class="lnote"><span class="lbl">Description</span>${esc(l.notes)}</p>`:""}
 <div class="lf">${rem>0?`<div class="sf" data-l="${l.id}"><label>Sale date<input type="date" class="a-d" value="${td}"></label><label>Qty (${rem} left)<input type="number" class="a-q" min="1" max="${rem}" value="${rem}"></label><label>Sell each (€)<input type="number" class="a-p" min="0" step="0.01"></label><button class="btn sm" data-a="as" data-l="${l.id}" type="button">Add sale</button></div>`:'<span class="mu" style="font-size:13px">All tickets sold</span>'}
@@ -1160,6 +1279,7 @@ ${l.notes?`<p class="lnote"><span class="lbl">Description</span>${esc(l.notes)}<
 :'<div class="panel empty">No tickets here. Use Add New to add a group of tickets.</div>';
 document.querySelectorAll(".gck").forEach(c=>{const l=S.lots.find(x=>x.id===c.dataset.l),n=Array.from({length:l.qty},(_,i)=>selT.has(l.id+":"+i)).filter(Boolean).length;c.indeterminate=n>0&&n<l.qty});
 $("rvn").textContent=S.mail.length;$("rvn").hidden=!S.mail.length;$("mkl").textContent=kwList().slice(0,4).join(", ")+(kwList().length>4?"…":"");if(!syncing)$("msl").textContent=S.mailAt?"Last synced "+dmy(S.mailAt):"Search Gmail for ticket emails";
+if(view==="calendar")renderCal();
 $("bulk").hidden=!selT.size;$("bkn").textContent=selT.size+" ticket"+(selT.size===1?"":"s")+" selected";if(selT.size&&!$("bkd").value)$("bkd").value=td;
 
 {/* pulling page: cards, filters, table */
@@ -1352,7 +1472,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&root.classList.contains("nav
 let tx=0;navEl.addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 navEl.addEventListener("touchend",e=>{if(e.changedTouches[0].clientX-tx<-60)setNav(false)});
 /* ---- pages: one view at a time, address #tickets etc. so the back gesture works ---- */
-const NAVT={dash:"Dashboard",tickets:"Tickets",pulling:"Pulling",data:"Data & export",sync:"Sync"};
+const NAVT={dash:"Dashboard",tickets:"Tickets",pulling:"Pulling",calendar:"Calendar",data:"Data & export",sync:"Sync"};
 let view="dash";
 const markNav=k=>{navEl.querySelectorAll("[data-nav]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.nav===k)));$("tbt").textContent=NAVT[k];const ic=navEl.querySelector(`[data-nav="${k}"] svg`);$("tbic").innerHTML=ic?ic.outerHTML:""};
 /* desktop sidebar can be closed; the choice is remembered on this device */
@@ -1365,12 +1485,18 @@ $("gs").addEventListener("input",e=>{$("fl").value=e.target.value;if(view!=="tic
 addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();if(!deskMQ.matches)setNav(true);else if(root.classList.contains("side-closed"))setSide(true);$("gs").focus();$("gs").select()}});
 function showView(v){if(!NAVT[v])v="dash";view=v;document.body.dataset.view=v;
 document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.view!==v);markNav(v);scrollTo(0,0);
-if(v==="dash")renderChart()}
+if(v==="dash")renderChart();if(v==="calendar")renderCal()}
 const fromHash=()=>location.hash.slice(1)||"dash";
 navEl.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const k=b.dataset.nav;setNav(false);
 if(k!==view)history.pushState(null,"",k==="dash"?location.pathname+location.search:"#"+k);showView(k)});
 addEventListener("popstate",()=>{setNav(false);showView(fromHash())});
 /* ---- actions ---- */
+$("calb").addEventListener("click",e=>{const b=e.target.closest("[data-cal],[data-cm],[data-cd]");if(!b)return;
+if(b.dataset.cm!==undefined){calM=+b.dataset.cm;calD=null}
+else if(b.dataset.cd){calD=calD===b.dataset.cd?null:b.dataset.cd}
+else{const a=b.dataset.cal;if(a==="back"){calM=null;calD=null}else if(a==="py")calY--;else if(a==="ny")calY++;
+else if(a==="pm"||a==="nm"){calM+=a==="pm"?-1:1;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}calD=null}}
+renderCal();if(b.dataset.cd&&calD){const d=document.querySelector("#calb .cal-day");if(d&&d.getBoundingClientRect().top>innerHeight-80)d.scrollIntoView({behavior:"smooth",block:"nearest"})}});
 $("fl").oninput=render;
 const peSave=inp=>{if(!editP)return;const rv=editP.k==="r",lot=S.lots.find(l=>l.id===inp.dataset.l),v=parseFloat(inp.value);editP=null;
 if(lot&&inp.value.trim()!==""&&setProfit(lot,+inp.dataset.i,v,rv)){persist();note(rv?"Revenue updated.":"Profit updated.")}render()};
@@ -1397,7 +1523,25 @@ unsellRows(lot,[i]);
 persist();render();return}
 const tt=e.target.closest(".ttr");if(tt){const lot=S.lots.find(l=>l.id===tt.dataset.l),i=+tt.dataset.i;if(!lot)return;lot.ttr=Array.from({length:lot.qty},(_,k)=>tTr(lot,k));lot.ttr[i]=tt.value;lot.transfer=groupTr(lot);if(lot.ttr.every(x=>x===lot.transfer))delete lot.ttr;openIds.add(lot.id);persist();render();return}
 const s=e.target.closest(".trs");if(!s)return;const lot=S.lots.find(l=>l.id===s.dataset.l);if(lot){lot.transfer=s.value;delete lot.ttr;openIds.add(lot.id);persist();render()}});
-$("lots").addEventListener("toggle",e=>{const id=e.target.dataset.l;if(id)e.target.open?openIds.add(id):openIds.delete(id)},true);
+/* one ticket group open at a time: opening one closes the others */
+$("lots").addEventListener("toggle",e=>{const id=e.target.dataset.l;if(!id)return;if(!e.target.open){openIds.delete(id);return}
+openIds.clear();openIds.add(id);document.querySelectorAll("#lots details.lot[open]").forEach(d=>{if(d!==e.target&&!d._a)d.open=false})},true);
+/* smooth open/close: height slides, content fades in; GPU-friendly opacity/transform on the content */
+const LOT_EASE="cubic-bezier(.32,.72,0,1)";
+function lotAnim(d,open){
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(d._a){d._a.cancel();d._a=null}
+if(rm){d.classList.remove("shut");d.open=open;return}
+const sum=d.querySelector("summary"),frame=d.offsetHeight-d.clientHeight,from=d.offsetHeight;
+if(open){d.classList.remove("shut");d.open=true}else{d.classList.add("shut");openIds.delete(d.dataset.l)}
+const to=open?d.offsetHeight:sum.offsetHeight+frame;
+const a=d.animate({height:[from+"px",to+"px"]},{duration:open?340:260,easing:LOT_EASE});d._a=a;
+if(open){const lb=d.querySelector(".lb");if(lb)lb.animate({opacity:[0,1],transform:["translateY(-6px)","none"]},{duration:300,delay:40,easing:LOT_EASE,fill:"backwards"})}
+a.onfinish=()=>{d._a=null;if(!open){d.open=false;d.classList.remove("shut")}}}
+$("lots").addEventListener("click",e=>{const s=e.target.closest("details.lot>summary");if(!s||e.target.closest("input,button,select,a,label"))return;
+e.preventDefault();const d=s.parentElement,opening=!d.open||d.classList.contains("shut");
+if(opening)document.querySelectorAll("#lots details.lot[open]").forEach(o=>{if(o!==d&&!o.classList.contains("shut"))lotAnim(o,false)});
+lotAnim(d,opening)});
 
 $("pfl").oninput=$("pst").onchange=$("pmo").onchange=render;
 $("pulls").addEventListener("click",e=>{const a=e.target.closest(".pck-all"),c=e.target.closest(".pck");if(a){$("pulls").querySelectorAll(".pck").forEach(x=>a.checked?selP.add(x.dataset.p):selP.delete(x.dataset.p));render()}else if(c){c.checked?selP.add(c.dataset.p):selP.delete(c.dataset.p);render()}});

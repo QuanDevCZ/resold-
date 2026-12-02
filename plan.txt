@@ -275,3 +275,30 @@ Tickets + recap tweaks (2026-11-30):
 - Group header on desktop (>600px): fixed columns Profit 96 / ROI 56 / Invested 96 / count 136 px,
   empty placeholder slots when a group has no sales, so every row lines up. Phone unchanged
   (placeholders hidden). sw.js tt-v32.
+
+Sold tab shows partly sold groups (2026-12-02):
+- Sold tab filter: any group with at least 1 sale (was: only fully sold), so 2-of-4 groups appear.
+- Group header count: nothing sold -> "X tickets left"; partly sold -> "N sold · X left" (left in
+  orange); all sold -> "all N sold" ("1 sold" for a single ticket). sw.js tt-v33.
+- Ticket groups work as an accordion: opening one closes any other open group. sw.js tt-v34.
+- Smooth accordion: opening/closing a group animates its height (340ms open / 260ms close, easing
+  cubic-bezier(.32,.72,0,1) like the sidebar), the content fades/slides in, the chevron turns at once;
+  the previously open group closes with the same slide. Reduced-motion = instant. sw.js tt-v35.
+
+Calendar page (2026-12-02) — a profit calendar like a trading P&L calendar, but for ticket resale:
+- New sidebar item "Calendar" (after Pulling), address #calendar.
+- Wording for resellers, not traders: profit (not P&L), sales / tickets sold (not trades),
+  "profit" / "loss" sales (not win/loss), no "open positions".
+- Data: a ticket sale counts on its sale date, profit = qty × (price − cost); a pulling sale counts on
+  its date with its profit. Money follows the € / Kč switch.
+- Year view (default): year switcher ‹ 2026 ›, summary strip (year profit, tickets sold, pulling sales,
+  best month), 12 month cards (month, profit green/red, "N tickets · M pulls", active days).
+  Months with no sales are quiet, future months dimmed. Click a month -> month view.
+- Month view: "‹ All months" back, month switcher ‹ ›, summary strip (month profit, sale days
+  "N days · X profit · Y loss", tickets sold + pulls, best day, worst day). Grid Mon–Sun + Week column:
+  day number, profit, "N tickets · M pulls", tinted green (profit) / red (loss); today outlined.
+  Week column: date range, profit, days · tickets. Click a day -> list of that day's sales under the
+  grid (event, tickets, profit; pulls with client).
+- Phone: week column hidden, cells show day + short profit (e.g. 1.2k), summary wraps.
+  Built 2026-12-02: renderCal()/calData() in index.html, nav item + #pc section, sw.js tt-v36.
+  Verified in Chrome (desktop + 390px frame): year total matches the dashboard profit.
