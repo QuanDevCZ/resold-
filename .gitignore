@@ -1,0 +1,5 @@
+# ledger.json is FICTIONAL demo data (tools/make-demo.mjs, since 2026-12-04). Never put real data in it:
+# it is public. Real backups match ticket-ledger-*.json and stay local.
+*.csv
+ticket-ledger-*.json
+memory.md
