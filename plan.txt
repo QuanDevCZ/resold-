@@ -307,3 +307,24 @@ Logo: Ō only (2026-12-02):
 - Every OŌS logo replaced by the single Ō: dashboard title is "Ō | December 2026", sidebar header
   shows only the round Ō mark (text wordmark removed), home-screen icons (icon-192/512,
   apple-touch-icon) regenerated from icons/mark-source.jpg. App name stays "OOS". sw.js tt-v37.
+
+== 2026-12-04 — Fix: adding pulling sales was broken ==
+Cause: the Calendar page (898032b) added <section id="pc">, the same id as the pulling form's Client
+input. $("pc") returned the section, so .value.trim() threw and nothing was saved.
+Fix: Client input renamed to id="pcl" (form, focus-on-open, save handler). sw.js bumped to tt-v38.
+Verified locally: form opens, saves, row appears, no JS errors.
+
+== 2026-12-04 — First seat auto-fill + day-first dates everywhere ==
+Add tickets form: new "First seat" field (#fs). First seat + Tickets bought fill Seats as a range
+(7 and 6 -> "7-12"; 1 ticket -> "7"). Seats stays editable for non-consecutive seats.
+Dates: native <input type=date> shows month-first on US-locale Macs and the page can't override it.
+dfix() wraps every date input (MutationObserver catches re-renders) with a DD.MM.YYYY text field plus a
+calendar button (showPicker). The hidden date input keeps the ISO value, so no reading code changed.
+Typing "07032027" auto-formats to 07.03.2027; "7.3.2027" also works; impossible dates show
+"Use DD.MM.YYYY" and clear the value. sw.js -> tt-v39.
+Verified locally in Chrome: seats 7-12, typed/auto-formatted dates, invalid date blocked, picker opens.
+Not tested on a real Mac (friend should check after deploy).
+
+== 2026-12-04 — Pulling filter: Paid out / Not paid out ==
+The status filter (#pst) on the Pulling page now also has "Paid out" and "Not paid out" (filters on p.paid).
+sw.js -> tt-v40. Verified locally: marking one sale paid gives Paid out 1 / Not paid out 31 of 32.

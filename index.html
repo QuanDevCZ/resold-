@@ -787,6 +787,14 @@ button.cd.pos:hover{background:rgba(76,195,138,.13)}button.cd.neg:hover{backgrou
 .cdq{display:none}.cal-day li b{min-width:0}}
 @media (prefers-reduced-motion:reduce){#calb>*,.cal-day{animation:none}.cm,button.cd{transition:none}}
 [hidden]{display:none!important}
+/* day-first date fields (see dfix) */
+.dx{position:relative;display:block;min-width:0}
+.dx .dx-t{width:100%;padding-right:34px}
+.dx input[type="date"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;padding:0;border:0}
+.dx-b{position:absolute;top:50%;right:4px;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;background:none;color:var(--mute);cursor:pointer}
+.dx-b:hover{color:var(--ink);background:var(--soft,rgba(127,127,127,.12))}
+.selling .dx{display:inline-block;width:140px;vertical-align:middle}
+.selling .dx .dx-t{width:100%}
 </style>
 </head>
 <body>
@@ -873,7 +881,7 @@ button.cd.pos:hover{background:rgba(76,195,138,.13)}button.cd.neg:hover{backgrou
 <button class="btn" data-a="np" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Add New</button></div></div>
 <div class="kpis" id="pkpis"></div>
 <div class="fbar"><label class="srch"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pfl" type="search" placeholder="Search" aria-label="Search pulling sales"></label>
-<select id="pst" aria-label="Status"><option value="all">All status</option><option value="yes">Transferred</option><option value="no">Not transferred</option></select>
+<select id="pst" aria-label="Status"><option value="all">All status</option><option value="yes">Transferred</option><option value="no">Not transferred</option><option value="paid">Paid out</option><option value="unpaid">Not paid out</option></select>
 <select id="pmo" aria-label="Month"><option value="all">All months</option></select></div>
 <div class="card ptw tw" id="pulls"></div>
 <div class="bulk" id="pbulk" hidden><b id="pbn"></b><button class="btn sm" data-a="pbt" type="button">Mark transferred</button><button class="btn ghost sm" data-a="pbu" type="button">Mark not transferred</button><span class="bk-sep" aria-hidden="true"></span><button class="btn sm" data-a="pbp" type="button">Mark paid out</button><button class="btn ghost sm" data-a="pbq" type="button">Mark not paid out</button><button class="btn ghost sm" data-a="pbc" type="button">Clear</button></div>
@@ -1159,15 +1167,41 @@ const addForm=()=>`<div class="sheet"><h3 class="sh-t">Add tickets</h3><form cla
 <label>Cost per ticket (€)<input id="cp" type="number" min="0" step="0.01" required></label>
 <label>Sector<input id="sec"></label>
 <label>Row<input id="rw"></label>
-<label>Seats<input id="se" placeholder="e.g. 6-10"></label>
+<label>First seat<input id="fs" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 7"></label>
+<label>Seats<input id="se" placeholder="e.g. 7-12"></label>
 <label>Transfer status<select id="tr"><option value="no">Not transferred yet</option><option value="pending">Pending transfer</option><option value="yes">Transferred</option></select></label>
 <label style="grid-column:1/-1">Notes<textarea id="nt" rows="2" placeholder="Platform, account, seat details…"></textarea></label></div>
 <div class="row"><button class="btn sm" data-a="al" type="button">Add tickets</button><button class="btn ghost sm" data-a="cl" type="button">Cancel</button></div></form></div>`;
+/* Add tickets: first seat + tickets bought fill the Seats range (7 and 6 tickets -> "7-12"). Seats stays editable for odd seats. */
+document.addEventListener("input",e=>{const id=e.target.id;if(id!=="fs"&&id!=="q")return;const f=$("fs"),q=$("q"),s=$("se");if(!f||!q||!s)return;
+const a=parseInt(f.value,10),n=parseInt(q.value,10);if(!(a>=1)||!(n>=1))return;s.value=n===1?String(a):a+"-"+(a+n-1)});
+/* Dates always day-first (DD.MM.YYYY), whatever the browser language. A native <input type=date> shows month-first on US
+   Macs and can't be forced, so each one gets a text field on top. The hidden date input keeps the real YYYY-MM-DD value,
+   so all code reading .value is unchanged. The calendar button opens the native picker. */
+const dP=n=>String(n).padStart(2,"0"),isoToDmy=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v.slice(8)+"."+v.slice(5,7)+"."+v.slice(0,4):"";
+function dmyToIso(t){t=t.trim();if(!t)return "";let m=t.match(/^(\d{1,2})[.\/\-\s]+(\d{1,2})[.\/\-\s]+(\d{2}|\d{4})\.?$/)||t.match(/^(\d{2})(\d{2})(\d{4}|\d{2})$/);if(!m)return null;
+let d=+m[1],mo=+m[2],y=+m[3];if(y<100)y+=2000;const x=new Date(y,mo-1,d);if(x.getFullYear()!==y||x.getMonth()!==mo-1||x.getDate()!==d)return null;return y+"-"+dP(mo)+"-"+dP(d)}
+function dsync(i){const t=i&&i._dt;if(t&&!i._own&&document.activeElement!==t){t.value=isoToDmy(i.value);t.setCustomValidity("")}}
+function dfix(root){const q='input[type="date"]:not([data-dx])';(root.matches&&root.matches(q)?[root]:[...(root.querySelectorAll?root:document).querySelectorAll(q)]).forEach(i=>{
+i.dataset.dx="1";const w=document.createElement("span");w.className="dx";i.parentNode.insertBefore(w,i);
+const t=document.createElement("input");t.type="text";t.className="dx-t";t.placeholder="DD.MM.YYYY";t.inputMode="numeric";t.autocomplete="off";
+if(i.required){t.required=true;i.required=false}if(i.getAttribute("aria-label"))t.setAttribute("aria-label",i.getAttribute("aria-label"));
+const b=document.createElement("button");b.type="button";b.className="dx-b";b.tabIndex=-1;b.setAttribute("aria-label","Pick a date");
+b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+w.append(t,i,b);i.tabIndex=-1;i.setAttribute("aria-hidden","true");i._dt=t;t.value=isoToDmy(i.value);
+const set=v=>{if(i.value===v)return;i.value=v;i._own=true;i.dispatchEvent(new Event("input",{bubbles:true}));i.dispatchEvent(new Event("change",{bubbles:true}));i._own=false};
+t.addEventListener("input",e=>{if(e.inputType==="insertText"&&/^\d$/.test(e.data||"")&&/^(\d{1,8}|\d{2}\.\d{0,2}|\d{2}\.\d{2}\.\d{0,4})$/.test(t.value)){const g=t.value.replace(/\D/g,"").slice(0,8);
+t.value=g.length>4?g.slice(0,2)+"."+g.slice(2,4)+"."+g.slice(4):g.length>2?g.slice(0,2)+"."+g.slice(2)+(g.length===4?".":""):g+(g.length===2?".":"")}
+const v=dmyToIso(t.value);t.setCustomValidity(v===null&&t.value.replace(/\D/g,"").length>=6?"Use DD.MM.YYYY":"");if(v!==null)set(v)});
+t.addEventListener("blur",()=>{const v=dmyToIso(t.value);if(v===null){t.setCustomValidity("Use DD.MM.YYYY");set("")}else{t.setCustomValidity("");set(v);t.value=isoToDmy(v)}});
+i.addEventListener("change",()=>dsync(i));i.addEventListener("input",()=>dsync(i));
+b.addEventListener("click",e=>{e.preventDefault();try{i.showPicker()}catch(_){i.focus()}})})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)dfix(n)}).observe(document.body,{childList:true,subtree:true});dfix(document);
 /* ---- email sync (Gmail via the Supabase Edge Function "mail-sync") + review ---- */
 let reviewing=false,kwEdit=false,syncing=false,pulling=null;const selP=new Set();
 const pullForm=p=>{p=p||{};return `<div class="sheet"><h3 class="sh-t">${p.id?"Edit pulling sale":"Add pulling sale"}</h3><form class="ef" id="pf" onsubmit="return false"><div class="grid">
 <label>Date<input id="pd" type="date" required value="${esc(p.date||today())}"></label>
-<label>Client<input id="pc" value="${esc(p.client)}"></label>
+<label>Client<input id="pcl" value="${esc(p.client)}"></label>
 <label style="grid-column:1/-1">Event<input id="pe" required value="${esc(p.event)}"></label>
 <label>Event date<input id="pv" type="date" value="${esc(p.eventDate)}"></label>
 <label>Tickets<input id="pq" type="number" min="1" step="1" value="${p.id?(p.qty||""):2}"></label>
@@ -1280,7 +1314,7 @@ ${l.notes?`<p class="lnote"><span class="lbl">Description</span>${esc(l.notes)}<
 document.querySelectorAll(".gck").forEach(c=>{const l=S.lots.find(x=>x.id===c.dataset.l),n=Array.from({length:l.qty},(_,i)=>selT.has(l.id+":"+i)).filter(Boolean).length;c.indeterminate=n>0&&n<l.qty});
 $("rvn").textContent=S.mail.length;$("rvn").hidden=!S.mail.length;$("mkl").textContent=kwList().slice(0,4).join(", ")+(kwList().length>4?"…":"");if(!syncing)$("msl").textContent=S.mailAt?"Last synced "+dmy(S.mailAt):"Search Gmail for ticket emails";
 if(view==="calendar")renderCal();
-$("bulk").hidden=!selT.size;$("bkn").textContent=selT.size+" ticket"+(selT.size===1?"":"s")+" selected";if(selT.size&&!$("bkd").value)$("bkd").value=td;
+$("bulk").hidden=!selT.size;$("bkn").textContent=selT.size+" ticket"+(selT.size===1?"":"s")+" selected";if(selT.size&&!$("bkd").value){$("bkd").value=td;dsync($("bkd"))}
 
 {/* pulling page: cards, filters, table */
 const pf=$("pfl").value.trim().toLowerCase(),pst=$("pst").value,mo=$("pmo"),pmv=mo.value;
@@ -1289,7 +1323,7 @@ mo.innerHTML='<option value="all">All months</option>'+ms.map(k=>`<option value=
 const all=S.pulls,tot=all.reduce((a,p)=>a+(+p.profit||0),0),pend=all.filter(p=>!p.transferred),pendT=pend.reduce((a,p)=>a+(+p.profit||0),0),tix=all.reduce((a,p)=>a+(+p.qty||0),0);
 const pc=(a,b,c,cls)=>'<div class="card"><div class="lbl">'+a+'</div><div class="num '+cls+'">'+b+'</div><div class="trend">'+c+'</div></div>';
 $("pkpis").innerHTML=pc("Total profit",money(tot),(all.length-pend.length)+" transferred",tot<0?"neg":"acc")+pc("Average profit",money(all.length?tot/all.length:0),"Per sale","")+pc("Not transferred",money(pendT),pend.length+" pending",pend.length?"warn":"")+pc("Total sales",String(all.length),tix+" ticket"+(tix===1?"":"s")+" · all time","");
-const ps=all.filter(p=>(!pf||[p.client,p.event,p.notes].join(" ").toLowerCase().includes(pf))&&(pst==="all"||(pst==="yes")===!!p.transferred)&&(mo.value==="all"||(p.date||"").startsWith(mo.value))).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+const ps=all.filter(p=>(!pf||[p.client,p.event,p.notes].join(" ").toLowerCase().includes(pf))&&(pst==="all"||(pst==="paid"||pst==="unpaid"?(pst==="paid")===!!p.paid:(pst==="yes")===!!p.transferred))&&(mo.value==="all"||(p.date||"").startsWith(mo.value))).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
 [...selP].forEach(id=>{if(!all.some(p=>p.id===id))selP.delete(id)});
 const allOn=ps.length&&ps.every(p=>selP.has(p.id));
 $("pulls").innerHTML=ps.length?`<table class="ptt"><thead><tr><th class="ck"><input type="checkbox" class="pck-all" ${allOn?"checked":""} aria-label="Select all shown"></th><th>Date</th><th>Client</th><th>Items</th><th>Notes</th><th class="r">Profit</th><th class="c">Status</th><th class="c">Payout</th><th class="c">Actions</th></tr></thead><tbody>`+ps.map(p=>{const pr=+p.profit||0,sub=[p.qty?p.qty+" ticket"+(p.qty===1?"":"s"):"",p.eventDate?"Event "+dmy(p.eventDate):""].filter(Boolean).join(" · ");
@@ -1590,10 +1624,10 @@ else if(a==="sl"&&lot){const w=b.closest(".ef"),v=c=>w.querySelector(c).value.tr
 if(!v(".e-e")||!v(".e-d")||!q||k===""||q<soldQ(lot)){m.textContent="Enter an event, an event date, a cost, and at least "+Math.max(1,soldQ(lot))+" tickets bought (that many are already sold).";return}
 Object.assign(lot,{event:v(".e-e"),eventDate:v(".e-d"),qty:q,cost:+k,sector:v(".e-s"),row:v(".e-r"),seats:v(".e-se"),notes:w.querySelector(".e-n").value.trim(),transfer:w.querySelector(".e-t").value});editing=null;persist();render()}
 else if(a==="dp"){const p=S.pulls.find(x=>x.id===b.dataset.p);if(p&&confirm("Delete this pulling sale"+(p.event?" ("+p.event+")":"")+"?")){S.pulls=S.pulls.filter(x=>x!==p);selP.delete(p.id);persist();render()}}
-else if(a==="np"){pulling={id:null};render();setTimeout(()=>{const i=document.getElementById("pc");if(i)i.focus()},30)}
+else if(a==="np"){pulling={id:null};render();setTimeout(()=>{const i=document.getElementById("pcl");if(i)i.focus()},30)}
 else if(a==="ep"){pulling={id:b.dataset.p};render()}
 else if(a==="sp"){const f=document.getElementById("pf");if(!f.reportValidity())return;
-const v={date:$("pd").value,client:$("pc").value.trim(),event:$("pe").value.trim(),eventDate:$("pv").value,qty:+$("pq").value||0,profit:+$("pp").value,transferred:$("pt").value==="yes",paid:$("ppo").value==="yes",notes:$("pn").value.trim()};
+const v={date:$("pd").value,client:$("pcl").value.trim(),event:$("pe").value.trim(),eventDate:$("pv").value,qty:+$("pq").value||0,profit:+$("pp").value,transferred:$("pt").value==="yes",paid:$("ppo").value==="yes",notes:$("pn").value.trim()};
 const old=pulling.id&&S.pulls.find(p=>p.id===pulling.id);if(old)Object.assign(old,v);else S.pulls.push(Object.assign({id:uid(),sector:"",row:"",seats:""},v));
 pulling=null;persist();render();note(old?"Changes saved.":"Pulling sale added.")}
 else if(a==="pbt"||a==="pbu"){const t=a==="pbt";S.pulls.forEach(p=>{if(selP.has(p.id))p.transferred=t});const n=selP.size;selP.clear();persist();render();note(n+" sale"+(n===1?"":"s")+" marked "+(t?"transferred.":"not transferred."))}
