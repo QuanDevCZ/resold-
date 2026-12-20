@@ -4,6 +4,17 @@ Installable phone app (PWA) for tracking ticket lots, each sale, pulling profit 
 It's static files with no build step. Data is kept on the device (works offline) and synced
 through Supabase.
 
+**Live demo:** https://quandevcz.github.io/resold-/ (fictional demo data; nothing real is public)
+
+## How to use
+
+- Open the link. A new visitor sees the demo data and can click around: Dashboard, Tickets,
+  Pulling, Calendar.
+- **Add New** logs a ticket group (enter the first seat and the seat range fills itself) or a
+  pulling sale. Open a group to log each sale.
+- To use it for real, sign in on the **Sync** page. Your own data replaces the demo, and the demo
+  is never uploaded to your account.
+
 ## Files
 
 | File | What |
@@ -12,7 +23,7 @@ through Supabase.
 | `config.js` | Supabase URL + anon/publishable key |
 | `supabase/schema.sql` | Table, row-level security, realtime |
 | `manifest.webmanifest`, `sw.js`, `icons/` | What makes it installable and work offline |
-| `ledger.json` | The data a device starts with when it has nothing saved yet. **Published with the site, so it's public.** |
+| `ledger.json` | Fictional demo data shown to visitors who aren't signed in. **Public, so never put real data in it.** Regenerate with `node tools/make-demo.mjs ledger.json` |
 | `supabase/functions/mail-sync/index.ts` | Edge Function that finds ticket emails in Gmail (see Email sync) |
 | `tools/mail-sync.test.mjs` | Tests for it: `npm test` (Node 22.18+ / 24, no installs) |
 | `tools/make-icons.ps1` | Regenerates the icons from `icons/logo-source.jpg` (`powershell -ExecutionPolicy Bypass -File tools/make-icons.ps1`) |
@@ -25,11 +36,10 @@ through Supabase.
    into `config.js`. Don't use the `service_role` / secret key.
 4. **Auth URL:** in Authentication → URL Configuration, set Site URL to where the app will live
    (e.g. `https://quandevcz.github.io/resold-/`) so the email confirmation link lands there.
-5. **First upload of your data:** run it locally (`npx serve .`, then open the URL it prints) →
-   the app loads `ledger.json` → create an account under **Sync** → confirm the email → sign in.
-   The ledger now goes up to Supabase.
+5. **First upload of your data:** create an account under **Sync**, confirm the email and sign in.
+   Then add entries, or restore a backup (Data & export → Import a JSON backup). It syncs up to
+   Supabase from there. The demo from `ledger.json` is never uploaded.
 6. **Deploy:** push to GitHub and turn on Pages (Settings → Pages → Deploy from branch `main`, `/root`).
-   `ledger.json` is part of the site, so anyone opening the link starts with that data.
 7. **Install on iPhone:** open the Pages URL in Safari → Share → *Add to Home Screen* → open it
    → sign in. On Android, Chrome offers *Install app*.
 
